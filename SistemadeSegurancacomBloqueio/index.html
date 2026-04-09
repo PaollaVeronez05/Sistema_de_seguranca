@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber-SENAI — Terminal Seguro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="terminal">
+
+    <!-- Efeito de linha de varredura -->
+    <div class="scan-line"></div>
+
+    <div id="login-screen">
+
+      <div class="logo">Cyber-SENAI</div>
+      <div class="title">Terminal Seguro</div>
+
+      <!-- Campo Login -->
+      <label class="field-label" for="inputLogin">Login</label>
+      <input
+        class="terminal-input"
+        type="text"
+        id="inputLogin"
+        placeholder="usuario"
+        autocomplete="off"
+      />
+
+      <!-- Campo Senha -->
+      <label class="field-label" for="inputSenha">Senha</label>
+      <input
+        class="terminal-input"
+        type="password"
+        id="inputSenha"
+        placeholder="••••••••"
+      />
+
+      <!-- Pontos de tentativas -->
+      <div class="lives-bar">
+        <div class="life-dot" id="dot1"></div>
+        <div class="life-dot" id="dot2"></div>
+        <div class="life-dot" id="dot3"></div>
+        <span class="lives-label" id="livesLabel">3 tentativas</span>
+      </div>
+
+      <!-- Área de mensagens -->
+      <div class="message-area msg-hidden" id="msgArea"></div>
+
+      <!-- Botão autenticar -->
+      <button class="btn-enter" id="btnEntrar" onclick="tentarLogin()">
+        [ Autenticar ]
+      </button>
+
+      <div class="hint">dica: tente admin / cyber123</div>
+
+    </div>
+    <!-- fim #login-screen -->
+
+
+
+    <div class="result-screen" id="result-screen">
+      <div class="result-icon"  id="resultIcon"></div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-sub"   id="resultSub"></div>
+      <button class="btn-reset" onclick="resetar()">[ reiniciar sistema ]</button>
+    </div>
+    <!-- fim #result-screen  -->
+
+  </div>
+  
+  <script src="script.js"></script>
+
+</body>
+</html>

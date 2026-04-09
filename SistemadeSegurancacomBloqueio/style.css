@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #060c18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Container principal do terminal ── */
+.terminal {
+  background: #0a0f1a;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Linha de varredura animada ── */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffe7, transparent);
+  animation: scan 3s linear infinite;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0%   { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* ── Cabeçalho ── */
+.logo {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #00ffe7;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0.8;
+  margin-bottom: 0.4rem;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* ── Campos do formulário ── */
+.field-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #00ffe7;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.terminal-input {
+  width: 100%;
+  background: #0d1b2e;
+  border: 1px solid #1e3a5f;
+  border-radius: 4px;
+  padding: 10px 14px;
+  color: #e0f7f4;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 1rem;
+}
+
+.terminal-input:focus {
+  border-color: #00ffe7;
+  box-shadow: 0 0 0 2px rgba(0, 255, 231, 0.1);
+}
+
+.terminal-input::placeholder {
+  color: #2e4a66;
+}
+
+/* ── Barra de tentativas (pontos) ── */
+.lives-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.life-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00ffe7;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.life-dot.lost {
+  background: #1e3a5f;
+  transform: scale(0.7);
+}
+
+.lives-label {
+  font-size: 11px;
+  color: #4a7a9b;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+
+/* ── Área de mensagem de erro/info ── */
+.message-area {
+  min-height: 36px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  transition: all 0.3s;
+}
+
+.msg-hidden  { opacity: 0; border: 1px solid transparent; color: transparent; }
+.msg-error   { color: #ff4e4e; background: rgba(255,78,78,0.08);  border: 1px solid rgba(255,78,78,0.2); }
+.msg-success { color: #00ffe7; background: rgba(0,255,231,0.08);  border: 1px solid rgba(0,255,231,0.2); }
+.msg-blocked { color: #ff4e4e; background: rgba(255,78,78,0.1);   border: 1px solid #ff4e4e; font-weight: bold; letter-spacing: 2px; }
+
+/* ── Botão principal ── */
+.btn-enter {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #00ffe7;
+  color: #00ffe7;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-enter:hover    { background: #00ffe7; color: #0a0f1a; }
+.btn-enter:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── Tela de resultado (sucesso ou bloqueio) ── */
+.result-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.result-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.result-title {
+  font-size: 20px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #00ff9f; /* verde */
+  text-shadow: 0 0 10px #00ff9f; /* efeito glow */
+}
+
+.result-sub {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #4a7a9b;
+  text-transform: uppercase;
+   color: #ff0000; /* verde */
+  text-shadow: 0 0 10px #ff0000; /* efeito glow */
+}
+
+.btn-reset {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px solid #1e3a5f;
+  color: #4a7a9b;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-reset:hover { border-color: #00ffe7; color: #00ffe7; }
+
+/* ── Dica de teste ── */
+.hint {
+  font-size: 10px;
+  color: #1e3a5f;
+  text-align: center;
+  margin-top: 1.5rem;
+  letter-spacing: 1px;
+}
